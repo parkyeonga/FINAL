@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GUESS 브랜드 미래 전략 보고서 (Apple Keynote Style)</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome for Premium Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Keynote App Container -->
+  <div class="keynote-app">
+    
+    <!-- Top Utility Bar (Apple Style) -->
+    <header class="keynote-header">
+      <div class="header-left">
+        <div class="window-dots">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="document-title">
+          <i class="fa-solid fa-file-powerpoint" style="color: #e21e26; margin-right: 8px;"></i>
+          <span>GUESS_Brand_Future_Strategy_2026.key</span>
+          <span class="edited-tag">편집됨</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="view-modes">
+          <button class="view-btn active" id="btn-mode-presenter"><i class="fa-solid fa-desktop"></i> 발표자 모드</button>
+          <button class="view-btn" id="btn-mode-slide-only"><i class="fa-solid fa-expand"></i> 슬라이드 전면</button>
+        </div>
+        <div class="zoom-select">
+          <span>75%</span>
+          <i class="fa-solid fa-chevron-down" style="font-size: 0.7rem; margin-left: 5px;"></i>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="keynote-workspace" id="workspace-layout">
+      
+      <!-- LEFT SIDE: Interactive Slide Deck Canvas (16:9 Aspect Ratio) -->
+      <section class="slide-canvas-area">
+        <div class="slide-aspect-ratio-wrapper">
+          <div class="slide-viewport" id="active-slide-viewport">
+            <!-- Slide Content dynamically rendered by app.js -->
+            <div class="slide-inner">
+              <div class="slide-top">
+                <span class="slide-badge">STRATEGY MATRIX</span>
+                <span class="slide-logo">GUESS?</span>
+              </div>
+              <div class="slide-body">
+                <h1 class="slide-title">로딩 중...</h1>
+                <p class="slide-subtitle">데이터를 불러오는 중입니다.</p>
+              </div>
+              <div class="slide-bottom">
+                <span>CONFIDENTIAL - INTERNAL USE ONLY</span>
+                <span class="slide-page-number">01 / 08</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Interactive Navigation Slide Strip (Apple Slide Navigator) -->
+        <div class="slide-navigator-strip">
+          <button class="nav-arrow-btn" id="prev-btn-strip"><i class="fa-solid fa-chevron-left"></i></button>
+          <div class="slide-thumbnails-container" id="thumbnails-tray">
+            <!-- Thumbnails generated dynamically by app.js -->
+          </div>
+          <button class="nav-arrow-btn" id="next-btn-strip"><i class="fa-solid fa-chevron-right"></i></button>
+        </div>
+      </section>
+
+      <!-- RIGHT SIDE: Presenter Strategy & Speech Panel -->
+      <aside class="presenter-aside" id="keynote-sidebar">
+        <!-- Presenter Panel Header -->
+        <div class="panel-tab-header">
+          <button class="panel-tab-btn active" data-panel="speech"><i class="fa-solid fa-microphone"></i> 발표용 스크립트</button>
+          <button class="panel-tab-btn" data-panel="strategy"><i class="fa-solid fa-brain"></i> 전략 기획 노트</button>
+        </div>
+
+        <!-- Presenter Content Area -->
+        <div class="panel-content-body">
+          <!-- Speech Tab -->
+          <div class="panel-section active" id="panel-speech">
+            <div class="speech-box">
+              <div class="speech-title">
+                <span>SLIDE <span id="current-speech-index">1</span> 발표 시나리오</span>
+                <i class="fa-solid fa-volume-high" style="font-size: 0.85rem; opacity: 0.6;"></i>
+              </div>
+              <div class="speech-content" id="speech-text-area">
+                발표 스크립트가 이곳에 표시됩니다.
+              </div>
+            </div>
+            <div class="shortcut-tip">
+              <i class="fa-solid fa-keyboard"></i>
+              <span><b>키보드 방향키(← / →)</b> 또는 <b>Space</b>로 슬라이드를 넘길 수 있습니다.</span>
+            </div>
+          </div>
+
+          <!-- Strategy Notes Tab -->
+          <div class="panel-section" id="panel-strategy">
+            <div class="strategy-notes-box">
+              <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--guess-red); margin-bottom: 12px; display: flex; align-items: center; gap: 6px;">
+                <i class="fa-solid fa-circle-check"></i> 의사결정 및 정량 지표
+              </h3>
+              <div class="strategy-bullets" id="strategy-notes-area">
+                <!-- Loaded dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Presenter Controls -->
+        <div class="presenter-footer-controls">
+          <div class="play-controls">
+            <button class="control-circle-btn" id="btn-prev-slide" title="이전 슬라이드"><i class="fa-solid fa-arrow-left"></i></button>
+            <div class="slide-counter-badge">
+              <span id="control-current-index">1</span> / <span id="control-total-count">8</span>
+            </div>
+            <button class="control-circle-btn" id="btn-next-slide" title="다음 슬라이드"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+          <button class="btn-presentation-start" id="btn-fullscreen-toggle">
+            <i class="fa-solid fa-play"></i> 쇼 전체 화면
+          </button>
+        </div>
+      </aside>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
